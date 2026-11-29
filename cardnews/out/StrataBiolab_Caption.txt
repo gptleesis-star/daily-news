@@ -1,0 +1,16 @@
+What happens when AI can design millions of antibodies, but the lab can only measure a few hundred?
+
+
+Strata Biolab is building a data foundry for AI-driven antibody discovery. Building on a 2025 breakthrough from the Weitz Lab at Harvard, it expresses each candidate cell-free inside its own droplet, aiming to measure more than a million protein and antibody variants in a single run, in hours, with a 99%+ cost reduction per data point. Today, SPR testing costs about $150 per protein, which puts a million-antibody dataset at roughly $150 million before a model is even trained.
+
+
+The company plans to launch funded antibody discovery and engineering programs at $50K–$150K per program, followed by a protein-protein interaction dataset consortium with a $1M annual member fee. It sizes its serviceable market at $1.2B in 2026, growing 20.5% a year to $3.0B by 2031. As of November 2026, founder-led sales had produced 30 conversations, 8 pilot discussions, 4 NDAs and 3 proof-of-concept discussions.
+
+
+The next question is how quickly Strata Biolab can prove antibody affinity measurement at droplet scale and turn customer-funded programs into a dataset that becomes more valuable with every license.
+
+
+Swipe for the company snapshot.
+
+
+#BostonVentureConnect #StrataBiolab #AIDrugDiscovery #Antibodies #TechBio #Biotech #ArtificialIntelligence #VentureCapital

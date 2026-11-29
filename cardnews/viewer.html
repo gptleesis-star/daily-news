@@ -44,7 +44,7 @@ dialog img{width:100%;border-radius:10px;display:block}
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-emet" aria-selected="true" data-co="emet">Emét</button>
-    <button class="tab" role="tab" id="tab-endu" aria-selected="false" data-co="endu">Endurazymes</button>
+    <button class="tab" role="tab" id="tab-strata" aria-selected="false" data-co="strata">Strata Biolab</button>
   </div>
 
   <div class="strip" id="strip"></div>
@@ -67,7 +67,7 @@ dialog img{width:100%;border-radius:10px;display:block}
 <script>
 const CO={
   emet:{name:'Emet',pdf:'out/Emet_CardNews.pdf',txt:'out/Emet_Caption.txt',png:i=>`out/Emet_0${i}.png`},
-  endu:{name:'Endurazymes',pdf:'out/Endurazymes_CardNews.pdf',txt:'out/Endurazymes_Caption.txt',png:i=>`out/Endurazymes_0${i}.png`}
+  strata:{name:'StrataBiolab',pdf:'out/StrataBiolab_CardNews.pdf',txt:'out/StrataBiolab_Caption.txt',png:i=>`out/StrataBiolab_0${i}.png`}
 };
 let cur='emet', dl=null, captionText='';
 const $=id=>document.getElementById(id);
