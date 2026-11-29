@@ -1,0 +1,122 @@
+<title>BVC Card News</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one column; company switcher, swipeable card strip, download bar, caption block */
+:root{
+  --bg:#f3f4f2;--surface:#ffffff;--fg:#121614;--mute:#5f6a64;--line:#dde1de;--accent:#1f7a4c;--accent-fg:#ffffff;--chip:#e8ebe9;
+  --sans:Inter,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1210;--surface:#171c19;--fg:#eef2ef;--mute:#9aa7a0;--line:#2a332e;--accent:#4fbf82;--accent-fg:#06110b;--chip:#222a25;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1210;--surface:#171c19;--fg:#eef2ef;--mute:#9aa7a0;--line:#2a332e;--accent:#4fbf82;--accent-fg:#06110b;--chip:#222a25;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:10px 18px;font:600 15px var(--sans);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.cell{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cell img{width:100%;aspect-ratio:4/5;border-radius:10px;border:1px solid var(--line);display:block;background:var(--chip);cursor:zoom-in}
+.cell .row{display:flex;justify-content:space-between;align-items:center}
+.n{font:500 12px var(--mono);color:var(--mute);letter-spacing:.1em}
+.mini{border:0;background:none;color:var(--accent);font:600 13px var(--sans);cursor:pointer;padding:4px 0}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:13px 18px;font:600 15px var(--sans);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn:focus-visible,.tab:focus-visible,.mini:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.panel .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+pre{white-space:pre-wrap;word-break:break-word;font:15px/1.6 var(--sans);margin:0;color:var(--fg);max-height:420px;overflow:auto}
+.status{font-size:13px;color:var(--mute);min-height:18px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,560px)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog img{width:100%;border-radius:10px;display:block}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Boston Venture Connect · Company Spotlight</div>
+    <h1>카드뉴스 미리보기 &amp; 다운로드</h1>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-emet" aria-selected="true" data-co="emet">Emét</button>
+    <button class="tab" role="tab" id="tab-endu" aria-selected="false" data-co="endu">Endurazymes</button>
+  </div>
+
+  <div class="strip" id="strip"></div>
+
+  <div class="bar">
+    <button class="btn primary" id="dl-pdf">PDF 다운로드 (5장)</button>
+    <button class="btn" id="dl-png">PNG 5장 모두 받기</button>
+    <button class="btn" id="dl-txt">캡션 .txt 받기</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+
+  <section class="panel">
+    <div class="head"><span class="eyebrow">Caption</span><button class="btn" id="copy">캡션 복사</button></div>
+    <pre id="caption">불러오는 중…</pre>
+  </section>
+</div>
+
+<dialog id="zoom"><img id="zoom-img" alt=""></dialog>
+
+<script>
+const CO={
+  emet:{name:'Emet',pdf:'out/Emet_CardNews.pdf',txt:'out/Emet_Caption.txt',png:i=>`out/Emet_0${i}.png`},
+  endu:{name:'Endurazymes',pdf:'out/Endurazymes_CardNews.pdf',txt:'out/Endurazymes_Caption.txt',png:i=>`out/Endurazymes_0${i}.png`}
+};
+let cur='emet', dl=null, captionText='';
+const $=id=>document.getElementById(id);
+const status=t=>{$('status').textContent=t};
+
+function render(){
+  const c=CO[cur];
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.co===cur));
+  const strip=$('strip');strip.replaceChildren();strip.scrollLeft=0;
+  for(let i=1;i<=5;i++){
+    const cell=document.createElement('div');cell.className='cell';
+    const img=document.createElement('img');img.src=c.png(i);img.alt=`${c.name} card ${i}`;img.loading='lazy';
+    img.onclick=()=>{$('zoom-img').src=img.src;$('zoom').showModal()};
+    const row=document.createElement('div');row.className='row';
+    const n=document.createElement('span');n.className='n';n.textContent=`0${i} / 05`;
+    const b=document.createElement('button');b.className='mini';b.textContent='PNG 받기';
+    b.onclick=()=>save(c.png(i));
+    row.append(n,b);cell.append(img,row);strip.append(cell);
+  }
+  $('caption').textContent='불러오는 중…';
+  fetch(c.txt).then(r=>r.text()).then(t=>{if(CO[cur]===c){captionText=t.trim();$('caption').textContent=captionText}})
+    .catch(()=>{$('caption').textContent='캡션을 불러오지 못했습니다.'});
+  status('');
+}
+
+async function save(path){
+  if(!dl){status('이 화면에서는 다운로드를 지원하지 않습니다. 브라우저에서 claude.ai로 열어 주세요.');return false}
+  try{
+    const blob=await (await fetch(path)).blob();
+    await dl.save({filename:path.split('/').pop(),data:blob});
+    status(`${path.split('/').pop()} 저장됨`);return true;
+  }catch(e){
+    const m={declined:'저장을 취소했습니다.',rate_limited:'잠시 후 다시 눌러 주세요.',host_unavailable:'이 앱에서는 저장할 수 없습니다. 브라우저나 컴퓨터에서 열어 주세요.'};
+    status(m[e&&e.code]||'저장하지 못했습니다. 다시 시도해 주세요.');return false;
+  }
+}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{cur=t.dataset.co;render()});
+$('dl-pdf').onclick=()=>save(CO[cur].pdf);
+$('dl-txt').onclick=()=>save(CO[cur].txt);
+$('dl-png').onclick=async()=>{for(let i=1;i<=5;i++){if(!(await save(CO[cur].png(i))))break}};
+$('copy').onclick=()=>{
+  navigator.clipboard.writeText(captionText).then(()=>status('캡션을 복사했습니다.')).catch(()=>{
+    const r=document.createRange();r.selectNodeContents($('caption'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    status('텍스트를 선택해 두었습니다. 길게 눌러 복사하세요.');
+  });
+};
+$('zoom').onclick=()=>$('zoom').close();
+render();
+(async()=>{dl=await window.claude?.use?.('downloads')??null;
+  if(!dl){['dl-pdf','dl-png','dl-txt'].forEach(id=>$(id).title='이 화면에서는 다운로드가 지원되지 않습니다')}})();
+</script>
