@@ -1,0 +1,16 @@
+What happens when every client call is captured, but almost none are verified?
+
+
+Emét is building a system of record for what was said. It turns law-firm client calls into summaries that an attorney reviews and signs before they become part of the record, with every edit versioned and every view, approval and download kept in an exportable audit log. Names, amounts and contacts are masked before any AI sees them, and transcription runs on the firm's own server.
+
+
+Emét plugs into what firms already use. It takes calls from Microsoft Teams, Zoom, Google Meet, RingCentral or any AI note-taker, and files the signed record into case systems such as Clio, MyCase and Filevine, or any system via API. Three law firms have lined up for paid pilots, committing budget before the product is public, in a market of 1.37 million active US lawyers and roughly 160,000 law firms with employees.
+
+
+The next question is how Emét can turn the attorney's signature into the trust layer for spoken commitments, starting with law firms and expanding into financial services, insurance, healthcare and other regulated industries.
+
+
+Swipe for the company snapshot.
+
+
+#BostonVentureConnect #Emet #LegalTech #AIforLaw #Compliance #EnterpriseSaaS #ArtificialIntelligence #VentureCapital

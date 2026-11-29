@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060809;--bg2:#0f1316;--lime:#9be15d;--vio:#a66bff;--cy:#3fd0e0;--txt:#eef1f3;--mute:#8b949b;--line:#232a2f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Inter,sans-serif}
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;padding:72px 80px;display:flex;flex-direction:column;background:var(--bg);color:var(--txt);margin-bottom:40px}
+.top,.foot{display:flex;justify-content:space-between;font:500 16px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);position:relative;z-index:2}
+.foot{position:absolute;left:80px;right:80px;bottom:56px;padding-top:22px;border-top:1px solid var(--line)}
+.eyebrow{font:500 19px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-top:60px;position:relative;z-index:2}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02;position:relative;z-index:2}
+.grad{background:linear-gradient(90deg,var(--vio),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{font-size:28px;line-height:1.45;color:#b4bcc2;margin-top:28px;position:relative;z-index:2}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:250px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);align-items:start}
+.row .k{font:500 16px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);padding-top:6px}
+.row .v{font-size:25px;line-height:1.45;color:#d7dde1}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;z-index:0}
+</style></head><body>
+
+<!-- 01 COVER -->
+<section class="card">
+  <img src="assets/endu_lab.png" style="position:absolute;right:-330px;bottom:110px;height:720px;z-index:0">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 38%,rgba(6,8,9,0) 62%,rgba(6,8,9,.2) 85%,var(--bg) 92%);z-index:1"></div>
+  <div class="top"><span>Boston Venture Connect</span><span>Industrial Biotech · 01 / 05</span></div>
+  <div class="eyebrow">Company Spotlight · Enzyme screening</div>
+  <h1 style="font-size:112px;margin-top:36px">Will the enzyme<br>survive the<br><span class="grad">factory?</span></h1>
+  <p class="lead" style="max-width:800px">Endurazymes uses a fluorescent signal to show which enzyme candidates are worth taking beyond the lab.</p>
+  <div style="position:absolute;left:80px;bottom:150px;z-index:2">
+    <div style="font:700 72px 'Space Grotesk',sans-serif;letter-spacing:-.03em"><span style="color:var(--vio)">Endura</span><span style="color:var(--lime)">zymes</span></div>
+    <div class="mono" style="font-size:16px;color:var(--mute);margin-top:6px">Stability screening for industrial enzymes</div>
+  </div>
+  <div class="foot"><span>Endurazymes / Company Spotlight</span><span>endurazymes.com</span></div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="card">
+  <div class="glow" style="width:500px;height:500px;background:var(--vio);right:-200px;top:200px"></div>
+  <div class="top"><span>Boston Venture Connect</span><span>Industrial Biotech · 02 / 05</span></div>
+  <div class="eyebrow">The Problem</div>
+  <h1 style="font-size:84px;margin-top:30px">A promising enzyme can fail on the <span class="grad">production line.</span></h1>
+  <div style="display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-top:52px;position:relative;z-index:2">
+    <div style="background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px">
+      <div class="mono" style="font-size:15px;color:var(--lime)">In the lab</div>
+      <div style="font:600 34px 'Space Grotesk';margin-top:12px">It works.</div>
+      <div style="font-size:19px;color:var(--mute);margin-top:8px;line-height:1.4">Controlled, gentle conditions</div></div>
+    <div style="text-align:center;font-size:36px;color:var(--mute)">→</div>
+    <div style="background:linear-gradient(135deg,#2a1440,#140b1f);border:1px solid #4b2a73;border-radius:18px;padding:28px">
+      <div class="mono" style="font-size:15px;color:var(--vio)">In the factory</div>
+      <div style="font:600 34px 'Space Grotesk';margin-top:12px">It loses its shape.</div>
+      <div style="font-size:19px;color:#b9a8d4;margin-top:8px;line-height:1.4">Hotter, more chemically demanding processes</div></div>
+  </div>
+  <div style="margin-top:56px;position:relative;z-index:2">
+    <div class="row"><div class="k">01 · The design</div><div class="v">Computational tools give developers <b style="color:#fff">many candidates</b> to choose from.</div></div>
+    <div class="row"><div class="k">02 · The bottleneck</div><div class="v">Each candidate takes <b style="color:#fff">time and resources</b> to characterize.</div></div>
+    <div class="row" style="border-bottom:1px solid var(--line)"><div class="k">03 · The decision</div><div class="v">Which candidates stay stable enough to <b style="color:var(--lime)">justify a closer look?</b></div></div>
+  </div>
+  <div class="foot"><span>Endurazymes / Company Spotlight</span><span>endurazymes.com</span></div>
+</section>
+
+<!-- 03 TECHNOLOGY -->
+<section class="card">
+  <div class="top"><span>Boston Venture Connect</span><span>Industrial Biotech · 03 / 05</span></div>
+  <div class="eyebrow">The Technology</div>
+  <h1 style="font-size:74px;margin-top:30px">From Los Alamos research<br>to <span class="grad">enzyme screening.</span></h1>
+  <div class="tl" style="margin-top:52px">
+    <div><i></i><div class="mono" style="color:var(--cy)">Oct 2025 / Research</div><p>Los Alamos researchers and collaborators described a <b>fluorescent reporter that works at high temperatures.</b></p></div>
+    <div><i style="background:var(--lime)"></i><div class="mono" style="color:var(--lime)">Product / EnduraFAST</div><p>EnduraFAST uses the signal to <b>compare how well enzyme candidates hold their shape</b> under stress.</p></div>
+    <div><i style="background:var(--vio)"></i><div class="mono" style="color:var(--vio)">Next step / Pilot design</div><p>Pilots will test whether its <b>stability rankings</b> help developers choose candidates for further activity testing.</p></div>
+  </div>
+  <div style="margin-top:44px;border-radius:18px;overflow:hidden;border:1px solid var(--line);height:236px">
+    <img src="assets/endu_flow.png" style="width:100%;display:block">
+  </div>
+  <div class="mono" style="font-size:14px;color:var(--mute);margin-top:14px">Library → Real-world challenge → EnduraFAST signal → Focused winners</div>
+  <div class="foot"><span>Endurazymes / Company Spotlight</span><span>endurazymes.com</span></div>
+</section>
+
+<!-- 04 BUSINESS -->
+<section class="card">
+  <div class="glow" style="width:520px;height:520px;background:var(--lime);left:-260px;bottom:80px;opacity:.18"></div>
+  <div class="top"><span>Boston Venture Connect</span><span>Industrial Biotech · 04 / 05</span></div>
+  <div class="eyebrow">The Business</div>
+  <h1 style="font-size:92px;margin-top:30px">Who pays for an<br><span class="grad">enzyme screen?</span></h1>
+  <p class="lead">Endurazymes plans to start with paid stability screening projects.</p>
+  <div style="margin-top:44px;position:relative;z-index:2">
+    <div class="row"><div class="k">First customers</div><div class="v">Industrial enzyme developers whose production costs depend on how well their enzymes hold up.</div></div>
+    <div class="row" style="border-bottom:1px solid var(--line)"><div class="k">What they buy</div><div class="v">A study that ranks candidates by stability under the conditions the customer expects in production.</div></div>
+  </div>
+  <div class="mono" style="font-size:16px;color:var(--lime);margin-top:44px;position:relative;z-index:2">Growth strategy</div>
+  <div class="path">
+    <div style="background:var(--lime);color:#0b0f08;border-color:var(--lime)"><span>01</span>Paid screening projects</div>
+    <div><span>02</span>Larger engineering campaigns</div>
+    <div><span>03</span>Recurring partnerships</div>
+    <div style="border-color:var(--vio)"><span style="color:var(--vio)">04</span>Platform licensing</div>
+  </div>
+  <div class="foot"><span>Endurazymes / Company Spotlight</span><span>endurazymes.com</span></div>
+</section>
+
+<!-- 05 TRACTION -->
+<section class="card">
+  <div class="glow" style="width:640px;height:640px;background:var(--vio);right:-260px;top:300px;opacity:.3"></div>
+  <div class="glow" style="width:420px;height:420px;background:var(--lime);right:60px;top:560px;opacity:.16"></div>
+  <div class="top"><span>Boston Venture Connect</span><span>Industrial Biotech · 05 / 05</span></div>
+  <div class="eyebrow">Early Traction &amp; Fundraising</div>
+  <h1 style="font-size:92px;margin-top:30px">The path to<br><span class="grad">commercial validation.</span></h1>
+  <p class="lead">Endurazymes aims to sell stability screening to industrial enzyme developers.</p>
+  <div style="margin-top:52px;background:rgba(15,19,22,.85);border:1px solid var(--line);border-radius:22px;padding:40px 44px;position:relative;z-index:2">
+    <div class="mono" style="font-size:16px;color:var(--lime)">Pre-seed fundraising target</div>
+    <div style="font:700 190px 'Space Grotesk';letter-spacing:-.04em;line-height:1;margin-top:10px">$500K</div>
+    <div style="font-size:24px;color:#b4bcc2;margin-top:12px;line-height:1.4">To complete commercial validation and establish laboratory operations.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;position:relative;z-index:2">
+    <div style="border:1px solid var(--line);border-radius:22px;padding:30px 36px;background:rgba(15,19,22,.85)"><div style="font:700 100px 'Space Grotesk';line-height:1;color:var(--lime)">75+</div><div style="font-size:22px;color:#b4bcc2;margin-top:10px">customer discovery calls</div></div>
+    <div style="border:1px solid var(--line);border-radius:22px;padding:30px 36px;background:rgba(15,19,22,.85)"><div style="font:700 100px 'Space Grotesk';line-height:1;color:var(--vio)">3+</div><div style="font-size:22px;color:#b4bcc2;margin-top:10px">pilots in design</div></div>
+  </div>
+  <div class="foot"><span>Endurazymes / Company Spotlight</span><span>endurazymes.com</span></div>
+</section>
+
+<style>
+.tl{position:relative;padding-left:44px;display:flex;flex-direction:column;gap:34px}
+.tl::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--cy),var(--lime),var(--vio))}
+.tl>div{position:relative}
+.tl i{position:absolute;left:-44px;top:4px;width:20px;height:20px;border-radius:4px;background:var(--cy)}
+.tl .mono{font-size:16px}
+.tl p{font-size:24px;line-height:1.45;color:#b4bcc2;margin-top:10px}
+.tl b{color:#fff;font-weight:600}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;position:relative;z-index:2}
+.path div{border:1px solid #39424a;border-radius:16px;padding:22px 18px;font:600 22px 'Space Grotesk';line-height:1.2;background:rgba(15,19,22,.8);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.path span{font:500 15px 'IBM Plex Mono';color:var(--lime);letter-spacing:.12em}
+.path div:first-child span{color:#0b0f08}
+</style>
+</body></html>

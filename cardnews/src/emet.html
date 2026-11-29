@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c1511;--ink2:#14201a;--paper:#f2f3f0;--g:#2f9a5f;--g2:#5fc48a;--mute:#7d8a83;--line:#26352d;--red:#d4473b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Inter,sans-serif}
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;padding:72px 80px;display:flex;flex-direction:column;margin:0 0 40px}
+.dark{background:var(--ink);color:#eef2ef}
+.light{background:var(--paper);color:var(--ink)}
+.top,.foot{display:flex;justify-content:space-between;font:500 17px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.dark .top,.dark .foot{color:#8fa197}.light .top,.light .foot{color:#6b766f}
+.foot{position:absolute;left:80px;right:80px;bottom:56px;padding-top:22px;border-top:1px solid currentColor;border-color:rgba(128,140,133,.35);font-size:16px}
+.foot b{font-weight:500;color:inherit}
+.eyebrow{font:500 19px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--g2);margin-top:64px}
+.light .eyebrow{color:var(--g)}
+h1{font-family:Newsreader,serif;font-weight:400;letter-spacing:-.025em;line-height:1.02}
+h1 em,.em{font-style:normal;color:var(--g2)}
+.light h1 em,.light .em{color:var(--g)}
+.serif{font-family:Newsreader,serif;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+p.lead{font-size:29px;line-height:1.45;color:#b9c6be;margin-top:30px}
+.light p.lead{color:#3c4842}
+</style></head><body>
+
+<!-- 01 COVER -->
+<section class="card dark">
+  <div class="top"><span>Boston Venture Connect</span><span>Legal Tech · 01 / 05</span></div>
+  <div class="eyebrow">● Company Spotlight · Call intelligence for law firms</div>
+  <h1 style="font-size:116px;margin-top:40px">Every call is captured.<br><em>Almost none are verified.</em></h1>
+  <p class="lead" style="max-width:860px">Emét turns client calls into reviewed, attorney-signed and traceable records — a system of record for <span style="color:#fff">what was said</span>.</p>
+  <svg id="wave" width="1080" height="260" style="position:absolute;left:0;bottom:265px"></svg>
+  <div style="position:absolute;left:80px;bottom:150px;display:flex;align-items:baseline;gap:22px">
+    <span class="serif" style="font-size:84px;color:#fff">Emét</span>
+    <span class="mono" style="font-size:17px;color:var(--g2)">Signed · Logged · Private</span>
+  </div>
+  <div class="foot"><span>Emét / Company Spotlight</span><span>emet.innovation-partner.tech</span></div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="card light">
+  <div class="top"><span>Boston Venture Connect</span><span>Legal Tech · 02 / 05</span></div>
+  <div class="eyebrow">The Problem · One call, six months later</div>
+  <h1 style="font-size:88px;margin-top:28px">The record that<br>sank the attorney.</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px">
+    <div><div style="display:flex;align-items:center"><i style="width:18px;height:18px;border-radius:50%;background:var(--ink);display:block"></i><i style="flex:1;height:2px;background:var(--ink);margin-left:8px;display:block"></i></div>
+      <div class="mono" style="font-size:15px;color:#6b766f;margin:18px 0 12px">Tuesday · 2:30 PM</div>
+      <div style="font-size:22px;line-height:1.45">A client agrees to a fee cap on a Teams call. The note-taker writes the summary.</div></div>
+    <div><div style="display:flex;align-items:center"><i style="width:18px;height:18px;border-radius:50%;background:var(--ink);display:block"></i><i style="flex:1;height:2px;background:#c5cbc7;margin-left:8px;display:block"></i></div>
+      <div class="mono" style="font-size:15px;color:#6b766f;margin:18px 0 12px">Tuesday · 2:31 PM</div>
+      <div style="font-size:22px;line-height:1.45">Nobody reads it. It's filed as is, and <span style="color:var(--red)">the fee cap isn't in it.</span></div></div>
+    <div><i style="width:18px;height:18px;border-radius:50%;background:var(--red);display:block"></i>
+      <div class="mono" style="font-size:15px;color:var(--red);margin:18px 0 12px">Six months later</div>
+      <div style="font-size:22px;line-height:1.45">A fee dispute. The firm's own record says there was no cap. <b>Nobody can prove otherwise.</b></div></div>
+  </div>
+  <div class="mono" style="font-size:14px;color:#8a948e;margin-top:22px">Illustrative scenario</div>
+  <div class="serif" style="font-size:46px;margin-top:44px;line-height:1.15">Now multiply that by <span class="em">750 calls a year</span>, per attorney.</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px">
+    <div style="border-top:2px solid var(--g);padding-top:20px"><div class="serif" style="font-size:76px;line-height:1">75%</div><div style="font-size:19px;line-height:1.4;color:#4a5650;margin-top:12px">of professionals use an AI note-taker in work meetings, up from ~25% in 2023</div></div>
+    <div style="border-top:2px solid var(--g);padding-top:20px"><div class="serif" style="font-size:76px;line-height:1">84%</div><div style="font-size:19px;line-height:1.4;color:#4a5650;margin-top:12px">change what they say when an AI note-taker is present</div></div>
+    <div style="border-top:2px solid var(--g);padding-top:20px"><div class="serif" style="font-size:76px;line-height:1">$1B+</div><div style="font-size:19px;line-height:1.4;color:#4a5650;margin-top:12px">of venture funding into meeting assistants. Capture is a commodity.</div></div>
+  </div>
+  <div style="font:13px 'JetBrains Mono',monospace;color:#8a948e;margin-top:26px;line-height:1.5">Sources: Fellow.ai, State of AI Meeting Notetakers 2025 (via VoxBooster, 2026); Gladia, AI notetaker market 2026</div>
+  <div class="foot"><span>Emét / Company Spotlight</span><span>emet.innovation-partner.tech</span></div>
+</section>
+
+<!-- 03 SOLUTION -->
+<section class="card dark">
+  <div class="top"><span>Boston Venture Connect</span><span>Legal Tech · 03 / 05</span></div>
+  <div class="eyebrow">How it works · One call's journey</div>
+  <h1 style="font-size:88px;margin-top:28px">No new habits<br>for attorneys.</h1>
+  <div id="steps" style="margin-top:44px;display:flex;flex-direction:column;gap:12px"></div>
+  <div class="serif" style="font-size:50px;margin-top:34px">The human step <span class="em">is the product.</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px">
+    <div style="border-top:1px solid var(--line);padding-top:16px"><div class="mono" style="font-size:15px;color:var(--g2)">01 · Signed</div><div style="font-size:19px;line-height:1.4;color:#aab8b0;margin-top:8px">Attorney signs every summary. Edits versioned, with reasons.</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:16px"><div class="mono" style="font-size:15px;color:var(--g2)">02 · Logged</div><div style="font-size:19px;line-height:1.4;color:#aab8b0;margin-top:8px">Exportable audit log of who viewed, edited, approved — and why.</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:16px"><div class="mono" style="font-size:15px;color:var(--g2)">03 · Private</div><div style="font-size:19px;line-height:1.4;color:#aab8b0;margin-top:8px">Names, amounts, contacts masked before any AI sees them.</div></div>
+  </div>
+  <div class="foot"><span>Emét / Company Spotlight</span><span>emet.innovation-partner.tech</span></div>
+</section>
+
+<!-- 04 PLATFORM -->
+<section class="card light">
+  <div class="top"><span>Boston Venture Connect</span><span>Legal Tech · 04 / 05</span></div>
+  <div class="eyebrow">Platform · Plugs into what firms already use</div>
+  <h1 style="font-size:88px;margin-top:28px">Every call in.<br><em>Every case out.</em></h1>
+  <div class="mono" style="font-size:15px;color:var(--g);margin-top:46px">In: any call or note-taker</div>
+  <div class="chips" style="display:flex;gap:12px;margin-top:14px">
+    <span>Microsoft Teams</span><span>Zoom &amp; Google Meet</span><span>RingCentral &amp; phone</span><span>Any AI note-taker</span>
+  </div>
+  <div style="text-align:center;color:var(--g);font-size:30px;line-height:1;margin:14px 0">↓</div>
+  <div style="background:var(--ink);color:#eef2ef;border-radius:20px;padding:30px 34px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="serif" style="font-size:46px">Emét</span><span class="mono" style="font-size:15px;color:var(--g2)">Firm-owned · Versioned</span></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px" id="pick"></div>
+    <div class="mono" style="font-size:14px;color:#8fa197;margin:24px 0 8px">Version history · Nothing is lost</div>
+    <div class="vh"><span>v3</span><b>Signed by the attorney</b><i>Locked</i></div>
+    <div class="vh"><span>v2</span><b>Edited: fee cap added</b><i>Reason logged</i></div>
+    <div class="vh" style="border:0"><span>v1</span><b>AI draft summary</b><i>Kept</i></div>
+  </div>
+  <div style="text-align:center;color:var(--g);font-size:30px;line-height:1;margin:14px 0">↓</div>
+  <div class="mono" style="font-size:15px;color:var(--g)">Out: any case system</div>
+  <div class="chips" style="display:flex;gap:12px;margin-top:14px">
+    <span>Clio</span><span>MyCase</span><span>Filevine</span><span>Any system, via API</span>
+  </div>
+  <div style="font-size:22px;line-height:1.45;color:#3c4842;margin-top:34px;padding-left:20px;border-left:3px solid var(--g)">Incumbents optimise for more meetings captured.<br><b style="color:var(--ink)">Emét optimises for one record that holds up.</b></div>
+  <div class="foot"><span>Emét / Company Spotlight</span><span>emet.innovation-partner.tech</span></div>
+</section>
+
+<!-- 05 MARKET & TRACTION -->
+<section class="card dark">
+  <div class="top"><span>Boston Venture Connect</span><span>Legal Tech · 05 / 05</span></div>
+  <div class="eyebrow">Market &amp; Traction</div>
+  <h1 style="font-size:76px;margin-top:28px">Legal first, where an <em>unverified record</em> is a liability.</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px">
+    <div style="border-top:1px solid var(--line);padding-top:18px"><div class="serif" style="font-size:72px;line-height:1">1.37M</div><div style="font-size:19px;color:#aab8b0;margin-top:10px;line-height:1.4">active US lawyers in 2025</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:18px"><div class="serif" style="font-size:72px;line-height:1">~160K</div><div style="font-size:19px;color:#aab8b0;margin-top:10px;line-height:1.4">US law firms with employees, plus ~280K solo practices</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:18px"><div class="serif" style="font-size:72px;line-height:1">$6.7B</div><div style="font-size:19px;color:#aab8b0;margin-top:10px;line-height:1.4">AI in legal tech in 2026, growing ~20% a year</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:40px;margin-top:40px;background:var(--g);border-radius:20px;padding:30px 40px;color:#fff">
+    <div class="serif" style="font-size:150px;line-height:.85">3</div>
+    <div><div class="mono" style="font-size:15px;opacity:.85">Traction</div><div class="serif" style="font-size:42px;line-height:1.1;margin-top:8px">Law firms lined up for paid pilots</div><div style="font-size:19px;opacity:.9;margin-top:8px">Committing budget before the product is public.</div></div>
+  </div>
+  <div class="mono" style="font-size:15px;color:#8fa197;margin-top:40px">Vision · The trust layer for spoken commitments</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px">
+    <div><i class="dot" style="background:var(--g2)"></i><div class="mono" style="font-size:14px;color:var(--g2);margin-top:14px">Now</div><div style="font-size:23px;font-weight:600;margin-top:6px">Law firms</div><div style="font-size:17px;color:#aab8b0;margin-top:6px;line-height:1.4">Every client call signed and on the record.</div></div>
+    <div><i class="dot" style="border:2px solid #8fa197"></i><div class="mono" style="font-size:14px;color:#8fa197;margin-top:14px">Next</div><div style="font-size:23px;font-weight:600;margin-top:6px">Regulated industries</div><div style="font-size:17px;color:#aab8b0;margin-top:6px;line-height:1.4">Financial services, insurance, healthcare.</div></div>
+    <div><i class="dot" style="border:2px dashed #8fa197"></i><div class="mono" style="font-size:14px;color:#8fa197;margin-top:14px">Then</div><div style="font-size:23px;font-weight:600;margin-top:6px">Any spoken promise</div><div style="font-size:17px;color:#aab8b0;margin-top:6px;line-height:1.4">As provable as what was signed on paper.</div></div>
+  </div>
+  <div style="font:12px 'JetBrains Mono',monospace;color:#6f7f76;margin-top:26px;line-height:1.5">Sources: ABA Profile of the Legal Profession 2025; Legal Alphabet, 2026; Meticulous Research, AI in Legal Technology 2026–2036.</div>
+  <div class="foot"><span>Emét / Company Spotlight</span><span>emet.innovation-partner.tech</span></div>
+</section>
+
+<style>
+.chips span{flex:1;background:#fff;border:1px solid #dde1de;border-radius:12px;padding:16px 14px;font-size:18px;font-weight:500;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.chips span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);flex:none}
+.vh{display:grid;grid-template-columns:56px 1fr auto;padding:13px 0;border-bottom:1px solid var(--line);font-size:19px;align-items:center}
+.vh span,.vh i{font:400 15px 'JetBrains Mono',monospace;color:#8fa197;font-style:normal}
+.vh b{font-weight:500}
+.dot{display:block;width:26px;height:26px;border-radius:50%}
+.step{display:grid;grid-template-columns:190px 1fr;align-items:center;border:1px solid var(--line);background:var(--ink2);border-radius:14px;padding:20px 26px}
+.step .n{font:500 15px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8fa197}
+.step b{font-size:25px;font-weight:600}.step small{display:block;font-size:18px;color:#9fb0a6;margin-top:4px}
+.step.hl{background:var(--g);border-color:var(--g)}.step.hl .n{color:#e4f6ea}.step.hl small{color:#e4f6ea}
+.pk{background:#1c2a22;border-radius:10px;padding:12px 14px}.pk .mono{font-size:13px;color:#8fa197}.pk div:last-child{font-size:21px;font-weight:600;margin-top:4px}
+.pk.on{background:var(--g)}.pk.on .mono{color:#e4f6ea}
+</style>
+<script>
+// waveform
+const w=document.getElementById('wave');let s='';const n=120;
+for(let i=0;i<n;i++){const x=6+i*9,h=30+Math.abs(Math.sin(i*.55)*Math.cos(i*.13))*150+((i*37)%23);
+ const on=i>=50&&i<62;s+=`<rect x="${x}" y="${130-h/2}" width="4" height="${h}" rx="2" fill="${on?'#5fc48a':'#3c4d43'}"/>`}
+w.innerHTML=s;
+const steps=[['01 · Capture','Every call','Teams, Zoom, Meet, RingCentral'],['02 · Summarize','AI drafts the summary','Key points, next steps, firm templates'],['03 · Sign — the moat','The attorney approves and signs','Every edit versioned, with a reason'],['04 · Assign','Filed to the right case','Emailed to everyone on the call'],['05 · Matter','Every call, one matter','Open items, risks, prep for next call']];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step ${i==2?'hl':''}"><div class="n">${s[0].split(' — ')[0]}${i==2?'<br>The moat':''}</div><div><b>${s[1]}</b><small>${s[2]}</small></div></div>`).join('');
+document.getElementById('pick').innerHTML=['Pick','Review','Edit','Sign','Assign'].map((t,i)=>`<div class="pk ${i==3?'on':''}"><div class="mono">0${i+1}</div><div>${t}</div></div>`).join('');
+</script>
+</body></html>
